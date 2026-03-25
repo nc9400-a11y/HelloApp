@@ -1,1 +1,1 @@
-# HelloApp
+# HelloApp - Java Maven Project
