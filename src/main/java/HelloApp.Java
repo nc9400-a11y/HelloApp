@@ -1,10 +1,20 @@
 public class HelloApp {
-
     public static void main(String[] args) {
-        String name = "World";
-        if (args.length > 0) {
-            name = args[0];
+        StringBuilder namesBuilder = new StringBuilder();
+
+        if (args.length == 0) {
+            namesBuilder.append("World");
+        } else {
+            // UC5: Using the Enhanced For Loop (for-each)
+            for (String name : args) {
+
+                if (namesBuilder.length() > 0) {
+                    namesBuilder.append(", ");
+                }
+                namesBuilder.append(name);
+            }
         }
-        System.out.println("Hello, " + name + "!");
+
+        System.out.println("Hello, " + namesBuilder.toString() + "!");
     }
 }
