@@ -1,20 +1,24 @@
-public class HelloApp {
+public class HelloAppUC6 {
     public static void main(String[] args) {
-        StringBuilder namesBuilder = new StringBuilder();
 
+        // Case 1: No arguments provided
         if (args.length == 0) {
-            namesBuilder.append("World");
-        } else {
-            // UC5: Using the Enhanced For Loop (for-each)
-            for (String name : args) {
-
-                if (namesBuilder.length() > 0) {
-                    namesBuilder.append(", ");
-                }
-                namesBuilder.append(name);
-            }
+            System.out.println("Hello, World!");
+            return;
         }
 
-        System.out.println("Hello, " + namesBuilder.toString() + "!");
+        // Case 2: Arguments provided
+        StringBuilder nameBuilder = new StringBuilder();
+
+        // Enhanced for loop to append names
+        for (String name : args) {
+            nameBuilder.append(name).append(", ");
+        }
+
+        // Remove trailing ", "
+        if (nameBuilder.length() > 0) {
+            String names = nameBuilder.substring(0, nameBuilder.length() - 2);
+            System.out.println("Hello, " + names + "!");
+        }
     }
 }
