@@ -1,23 +1,13 @@
-public class HelloAppUC6 {
+public class HelloAppUC7 {
     public static void main(String[] args) {
 
         // Case 1: No arguments provided
         if (args.length == 0) {
             System.out.println("Hello, World!");
-            return;
-        }
-
+        } 
         // Case 2: Arguments provided
-        StringBuilder nameBuilder = new StringBuilder();
-
-        // Enhanced for loop to append names
-        for (String name : args) {
-            nameBuilder.append(name).append(", ");
-        }
-
-        // Remove trailing ", "
-        if (nameBuilder.length() > 0) {
-            String names = nameBuilder.substring(0, nameBuilder.length() - 2);
+        else {
+            String names = String.join(", ", args);
             System.out.println("Hello, " + names + "!");
         }
     }
